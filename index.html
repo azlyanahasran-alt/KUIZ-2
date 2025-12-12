@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuiz: Mengenali Teknik Penjerukan Buah-buahan (Prasekolah)</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Gaya tambahan untuk sijil dan ikon */
+    .tick { color: #16a34a; font-weight: 700; }
+    .cross { color: #dc2626; font-weight: 700; }
+  </style>
+</head>
+<body class="bg-amber-50 min-h-screen font-sans">
+  <div class="max-w-4xl mx-auto p-6">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+      <h1 class="text-3xl font-extrabold text-amber-700">Kuiz: Mengenali Teknik Penjerukan Buah-buahan</h1>
+      <p class="mt-1 text-gray-600">Tahap: <span class="font-semibold">Prasekolah</span> • Jenis: <span class="font-semibold">Betul / Salah</span></p>
+      <p class="mt-3 text-lg">Selamat menjawab! 😊</p>
+    </div>
+
+    <!-- Ruang Input Nama & Kelas -->
+    <div class="bg-white rounded-2xl shadow p-6 mb-6">
+      <label class="block mb-2 font-medium">Nama Murid</label>
+      <input id="studentName" type="text" placeholder="Tulis nama penuh" class="w-full p-3 rounded-lg border-2 border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+
+      <label class="block mt-4 mb-2 font-medium">Kelas</label>
+      <input id="studentClass" type="text" placeholder="Contoh: Prasekolah A" class="w-full p-3 rounded-lg border-2 border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+    </div>
+
+    <!-- Kuiz -->
+    <form id="quizForm" class="bg-white rounded-2xl shadow p-6 space-y-6">
+      <p class="text-amber-700 font-semibold">Arahan: Pilih sama ada kenyataan di bawah adalah <span class="underline">Betul</span> atau <span class="underline">Salah</span>.</p>
+
+      <!-- Soalan: setiap soalan menggunakan data-answer untuk jawapan benar ("true"=Betul, "false"=Salah) -->
+
+      <!-- 1 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">1. Menjeruk buah memerlukan penggunaan cuka.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q1" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q1" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q1"></span>
+        </div>
+        <input type="hidden" data-correct-for="q1" value="true" />
+      </div>
+
+      <!-- 2 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">2. Menjeruk buah selalu memerlukan api untuk dimasak.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q2" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q2" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q2"></span>
+        </div>
+        <input type="hidden" data-correct-for="q2" value="false" />
+      </div>
+
+      <!-- 3 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">3. Garam boleh digunakan untuk menjeruk beberapa jenis buah.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q3" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q3" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q3"></span>
+        </div>
+        <input type="hidden" data-correct-for="q3" value="true" />
+      </div>
+
+      <!-- 4 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">4. Buah yang akan dijeruk tidak perlu dibasuh terlebih dahulu.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q4" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q4" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q4"></span>
+        </div>
+        <input type="hidden" data-correct-for="q4" value="false" />
+      </div>
+
+      <!-- 5 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">5. Menjeruk buah membuatkan buah lebih tahan lama.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q5" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q5" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q5"></span>
+        </div>
+        <input type="hidden" data-correct-for="q5" value="true" />
+      </div>
+
+      <!-- 6 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">6. Menjeruk buah selalu membuat buah menjadi manis sahaja.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q6" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q6" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q6"></span>
+        </div>
+        <input type="hidden" data-correct-for="q6" value="false" />
+      </div>
+
+      <!-- 7 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">7. Bekas yang bersih penting semasa menjeruk buah.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q7" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q7" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q7"></span>
+        </div>
+        <input type="hidden" data-correct-for="q7" value="true" />
+      </div>
+
+      <!-- 8 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">8. Semua buah sesuai untuk dijeruk tanpa mengubah rasanya.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q8" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q8" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q8"></span>
+        </div>
+        <input type="hidden" data-correct-for="q8" value="false" />
+      </div>
+
+      <!-- 9 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">9. Rempah seperti kayu manis atau cengkih boleh ditambah semasa menjeruk untuk rasa.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q9" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q9" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q9"></span>
+        </div>
+        <input type="hidden" data-correct-for="q9" value="true" />
+      </div>
+
+      <!-- 10 -->
+      <div class="p-4 border rounded-lg">
+        <p class="font-medium">10. Menjeruk buah tidak memerlukan buah yang matang.</p>
+        <div class="mt-2 flex gap-4 items-center">
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q10" value="true" /> <span>Betul</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input type="radio" name="q10" value="false" /> <span>Salah</span>
+          </label>
+          <span class="ml-auto" data-feedback-for="q10"></span>
+        </div>
+        <input type="hidden" data-correct-for="q10" value="false" />
+      </div>
+
+      <!-- Butang Hantar -->
+      <div class="flex items-center justify-between">
+        <button type="button" id="submitBtn" class="bg-amber-600 text-white px-6 py-3 rounded-lg shadow hover:bg-amber-700">Hantar Jawapan</button>
+        <div class="text-sm text-gray-600">Jumlah soalan: <strong>10</strong></div>
+      </div>
+
+      <!-- Ruang keputusan ringkas -->
+      <div id="resultBox" class="hidden mt-4 p-4 rounded-lg bg-emerald-50 border border-emerald-100">
+        <p id="scoreText" class="text-lg font-semibold text-amber-700"></p>
+        <p id="congratsText" class="mt-2"></p>
+      </div>
+    </form>
+
+    <!-- Sijil (modal) -->
+    <div id="certificateModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h2 class="text-2xl font-extrabold text-amber-700">Sijil Penyertaan</h2>
+            <p class="text-gray-600">Tahniah! 🎉</p>
+          </div>
+          <button id="closeCert" class="text-gray-500 hover:text-gray-700">Tutup ✖</button>
+        </div>
+
+        <div class="mt-6 border rounded-lg p-6 text-center bg-amber-50">
+          <div class="text-sm text-gray-600">Diberikan kepada</div>
+          <div id="certName" class="text-2xl font-bold mt-2"></div>
+
+          <div class="mt-4 text-gray-700">Untuk penyertaan dalam kuiz:</div>
+          <div id="certTopic" class="text-xl font-semibold mt-1">Mengenali Teknik Penjerukan Buah-buahan</div>
+
+          <div class="mt-6 flex justify-center items-center gap-6">
+            <div class="bg-white p-4 rounded-lg shadow">
+              <div class="text-sm text-gray-500">Markah</div>
+              <div id="certScore" class="text-2xl font-bold text-amber-700">0/10</div>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+              <div class="text-sm text-gray-500">Tarikh</div>
+              <div id="certDate" class="text-lg font-medium">-</div>
+            </div>
+          </div>
+
+          <div class="mt-6 text-sm text-gray-600">Guru boleh cetak sijil ini untuk murid.</div>
+
+          <div class="mt-6 flex justify-center gap-4">
+            <button id="printCert" class="bg-amber-600 text-white px-4 py-2 rounded-lg">Cetak Sijil</button>
+            <button id="closeCert2" class="px-4 py-2 rounded-lg border">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-6 text-gray-500 text-xs">Nota: Kod ini mudah disunting. Ubah soalan atau gaya mengikut keperluan.</p>
+  </div>
+
+  <!-- JavaScript untuk logik kuiz dan sijil -->
+  <script>
+    // Dapatkan semua soalan berdasarkan nama q1..q10
+    const TOTAL = 10;
+    const submitBtn = document.getElementById('submitBtn');
+    const resultBox = document.getElementById('resultBox');
+    const scoreText = document.getElementById('scoreText');
+    const congratsText = document.getElementById('congratsText');
+
+    function getCorrectAnswer(qName) {
+      const el = document.querySelector(`input[data-correct-for="${qName}"]`);
+      return el ? el.value : null;
+    }
+
+    function showFeedback(qName, correct) {
+      const feedback = document.querySelector(`[data-feedback-for="${qName}"]`);
+      if (!feedback) return;
+      feedback.innerHTML = correct ? '<span class="tick">✅ Betul</span>' : '<span class="cross">❌ Salah</span>';
+    }
+
+    function clearFeedbackAll() {
+      for (let i = 1; i <= TOTAL; i++) {
+        const f = document.querySelector(`[data-feedback-for="q${i}"]`);
+        if (f) f.innerHTML = '';
+      }
+    }
+
+    submitBtn.addEventListener('click', () => {
+      const name = document.getElementById('studentName').value.trim();
+      const klass = document.getElementById('studentClass').value.trim();
+
+      if (!name) {
+        alert('Sila masukkan nama murid sebelum menghantar.');
+        return;
+      }
+
+      let score = 0;
+      clearFeedbackAll();
+
+      for (let i = 1; i <= TOTAL; i++) {
+        const qName = 'q' + i;
+        const selected = document.querySelector(`input[name="${qName}"]:checked`);
+        const correct = getCorrectAnswer(qName);
+        if (selected) {
+          const isCorrect = String(selected.value) === String(correct);
+          if (isCorrect) score += 1;
+          showFeedback(qName, isCorrect);
+        } else {
+          // Jika tidak dijawab, anggap salah dan beri maklum balas
+          showFeedback(qName, false);
+        }
+      }
+
+      // Paparkan keputusan ringkas
+      scoreText.textContent = `${name}, anda mendapat ${score} daripada ${TOTAL} markah.`;
+      if (score === TOTAL) {
+        congratsText.textContent = 'Hebat! Semua jawapan betul. 🎉';
+      } else if (score >= TOTAL * 0.7) {
+        congratsText.textContent = 'Bagus! Teruskan usaha. 👍';
+      } else {
+        congratsText.textContent = 'Jangan risau — cuba lagi dan belajar lebih banyak tentang penjerukan! 🌟';
+      }
+      resultBox.classList.remove('hidden');
+
+      // Sediakan sijil
+      const certModal = document.getElementById('certificateModal');
+      document.getElementById('certName').textContent = name + (klass ? ` — ${klass}` : '');
+      document.getElementById('certScore').textContent = `${score}/${TOTAL}`;
+      document.getElementById('certTopic').textContent = 'Mengenali Teknik Penjerukan Buah-buahan';
+
+      // Tarikh semasa (papar mengikut tarikh pelayar)
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ms-MY', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('certDate').textContent = dateStr;
+
+      // Papar modal sijil
+      certModal.classList.remove('hidden');
+      certModal.style.display = 'flex';
+
+      // Tapis butang cetak — cetak hanya bahagian sijil
+      document.getElementById('printCert').onclick = () => {
+        const printContent = document.querySelector('#certificateModal > div').innerHTML;
+        const win = window.open('', '', 'width=800,height=600');
+        win.document.write('<html><head><title>Sijil</title>');
+        win.document.write('<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">');
+        win.document.write('</head><body>');
+        win.document.write(printContent);
+        win.document.write('</body></html>');
+        win.document.close();
+        setTimeout(() => { win.print(); }, 300);
+      };
+    });
+
+    // Tutup modal sijil
+    document.getElementById('closeCert').addEventListener('click', () => {
+      document.getElementById('certificateModal').classList.add('hidden');
+      document.getElementById('certificateModal').style.display = 'none';
+    });
+    document.getElementById('closeCert2').addEventListener('click', () => {
+      document.getElementById('certificateModal').classList.add('hidden');
+      document.getElementById('certificateModal').style.display = 'none';
+    });
+
+    // Nota: Guru boleh mengubah soalan dan jawapan dengan menukar value di data-correct-for
+  </script>
+</body>
+</html>
